@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For Brinda</title>
+<style>
+  :root{
+    --pink: #ff5d8f;
+    --pink-deep: #d6336c;
+    --purple: #7c3aed;
+    --bg1: #2b0a3d;
+    --bg2: #5c1149;
+    --gold: #ffd166;
+    --cream: #fff0f5;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+  html,body{
+    margin:0; padding:0; width:100%; height:100%;
+    overflow:hidden;
+    background: radial-gradient(circle at 50% 20%, var(--bg2), var(--bg1) 70%);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    touch-action: manipulation;
+  }
+  #stage{
+    position:relative;
+    width:100%; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: 24px;
+  }
+  .heart{
+    position:absolute;
+    bottom:-10%;
+    font-size: 28px;
+    opacity:0.85;
+    animation-name: floatUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    filter: drop-shadow(0 0 6px rgba(255,93,143,0.5));
+    user-select:none;
+    pointer-events:none;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.9; }
+    50%{ transform: translateY(-55vh) translateX(15px) rotate(15deg); }
+    100%{ transform: translateY(-115vh) translateX(-15px) rotate(-10deg); opacity:0; }
+  }
+
+  .question{
+    position:relative;
+    z-index:5;
+    color: var(--cream);
+    font-weight: 800;
+    text-align:center;
+    font-size: 7.6vw;
+    line-height:1.35;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 18px rgba(255,93,143,0.65), 0 2px 4px rgba(0,0,0,0.4);
+    margin-bottom: 8vh;
+    max-width: 92vw;
+    animation: pulseGlow 2.6s ease-in-out infinite;
+  }
+  .question .name{
+    color: var(--gold);
+    display:block;
+    font-size: 1.15em;
+    margin-bottom: 6px;
+  }
+  @keyframes pulseGlow{
+    0%,100%{ text-shadow: 0 0 18px rgba(255,93,143,0.65), 0 2px 4px rgba(0,0,0,0.4); }
+    50%{ text-shadow: 0 0 30px rgba(255,93,143,0.95), 0 2px 4px rgba(0,0,0,0.4); }
+  }
+
+  .btn-row{
+    position:relative;
+    z-index:5;
+    display:flex;
+    gap: 22px;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height: 100px;
+  }
+
+  button{
+    border:none;
+    outline:none;
+    font-weight:800;
+    font-size: 5.2vw;
+    padding: 16px 34px;
+    border-radius: 50px;
+    cursor:pointer;
+    font-family: inherit;
+    letter-spacing: 1px;
+  }
+
+  #yesBtn{
+    background: linear-gradient(135deg, #ff8fab, var(--pink-deep));
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(214,51,108,0.55);
+    transition: transform 0.15s ease;
+    animation: growYes 6s ease-in-out infinite;
+  }
+  #yesBtn:active{ transform: scale(0.94); }
+  @keyframes growYes{
+    0%,100%{ transform: scale(1); }
+    50%{ transform: scale(1.08); }
+  }
+
+  #noBtn{
+    position: fixed;
+    background: linear-gradient(135deg, #9a9a9a, #5a5a5a);
+    color:#fff;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    transition: left 0.18s ease, top 0.18s ease, transform 0.18s ease;
+    z-index: 50;
+  }
+
+  /* ===== Celebration overlay ===== */
+  #celebration{
+    position:fixed;
+    inset:0;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index: 100;
+    background: radial-gradient(circle at 50% 30%, rgba(124,58,237,0.55), rgba(20,0,30,0.92));
+    text-align:center;
+    padding: 20px;
+    overflow:hidden;
+  }
+  #celebration.show{ display:flex; }
+
+  .celebrate-text{
+    color: #fff;
+    font-weight: 900;
+    font-size: 7vw;
+    line-height:1.4;
+    text-shadow: 0 0 20px var(--pink), 0 0 40px var(--purple);
+    max-width: 90vw;
+    z-index: 3;
+    animation: popIn 0.6s ease;
+  }
+  @keyframes popIn{
+    0%{ transform: scale(0.4); opacity:0; }
+    70%{ transform: scale(1.08); opacity:1; }
+    100%{ transform: scale(1); }
+  }
+
+  .dance-gif{
+    width: 46vw;
+    max-width: 220px;
+    margin-top: 22px;
+    border-radius: 16px;
+    box-shadow: 0 0 30px rgba(255,209,102,0.7);
+    z-index: 3;
+    animation: bounce 1s ease-in-out infinite;
+  }
+  @keyframes bounce{
+    0%,100%{ transform: translateY(0) rotate(-2deg); }
+    50%{ transform: translateY(-14px) rotate(2deg); }
+  }
+
+  .graffiti{
+    position:absolute;
+    font-weight:900;
+    color: var(--gold);
+    opacity:0.9;
+    z-index:1;
+    pointer-events:none;
+    text-shadow: 0 0 10px rgba(255,209,102,0.6);
+  }
+
+  .confetti{
+    position:absolute;
+    top:-10%;
+    z-index:2;
+    pointer-events:none;
+    animation-name: confettiFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes confettiFall{
+    0%{ transform: translateY(0) rotate(0deg); opacity:1; }
+    100%{ transform: translateY(115vh) rotate(540deg); opacity:0.9; }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div class="question">
+    <span class="name">Brinda,</span>
+    DO YOU STILL LOVE ME<br>THE WAY YOU USED TO?
+  </div>
+
+  <div class="btn-row">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+</div>
+
+<div id="celebration">
+  <div class="celebrate-text">
+    I KNOW YOU STILL THINK ABOUT ME<br>— THE SAME WAY I STILL THINK ABOUT YOU
+  </div>
+  <img class="dance-gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="dancing">
+</div>
+
+<script>
+  // ---------- Floating hearts background ----------
+  const stage = document.getElementById('stage');
+  const heartEmojis = ['💖','💕','❤️','💗','💓','💘','💝'];
+  const heartCount = 26;
+
+  for(let i=0;i<heartCount;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.left = Math.random()*94 + '%';
+    const size = 18 + Math.random()*26;
+    h.style.fontSize = size + 'px';
+    const duration = 6 + Math.random()*8;
+    h.style.animationDuration = duration + 's';
+    h.style.animationDelay = (Math.random()*duration) + 's';
+    document.body.appendChild(h);
+  }
+
+  // ---------- Dodging NO button ----------
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+
+  function placeNoInitial(){
+    const rect = yesBtn.getBoundingClientRect();
+    noBtn.style.left = (rect.right + 22) + 'px';
+    noBtn.style.top = rect.top + 'px';
+  }
+
+  function moveNoAway(clientX, clientY){
+    const btnW = noBtn.offsetWidth;
+    const btnH = noBtn.offsetHeight;
+    const margin = 12;
+    const maxX = window.innerWidth - btnW - margin;
+    const maxY = window.innerHeight - btnH - margin;
+
+    let newX, newY, dist;
+    let attempts = 0;
+    do{
+      newX = margin + Math.random() * (maxX - margin);
+      newY = margin + Math.random() * (maxY - margin);
+      const dx = (newX + btnW/2) - clientX;
+      const dy = (newY + btnH/2) - clientY;
+      dist = Math.sqrt(dx*dx + dy*dy);
+      attempts++;
+    } while(dist < 160 && attempts < 12);
+
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+  }
+
+  // Desktop hover dodge
+  noBtn.addEventListener('mouseenter', (e)=>{
+    moveNoAway(e.clientX, e.clientY);
+  });
+  noBtn.addEventListener('mousemove', (e)=>{
+    moveNoAway(e.clientX, e.clientY);
+  });
+
+  // Mobile touch dodge — move away before any touch registers as a tap
+  noBtn.addEventListener('touchstart', (e)=>{
+    e.preventDefault();
+    const touch = e.touches[0];
+    moveNoAway(touch.clientX, touch.clientY);
+  }, {passive:false});
+
+  // Also dodge if a finger merely moves near it anywhere on screen
+  document.addEventListener('touchmove', (e)=>{
+    const touch = e.touches[0];
+    const rect = noBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width/2;
+    const cy = rect.top + rect.height/2;
+    const dx = touch.clientX - cx;
+    const dy = touch.clientY - cy;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if(dist < 90){
+      moveNoAway(touch.clientX, touch.clientY);
+    }
+  }, {passive:true});
+
+  // Block any accidental click on NO entirely
+  noBtn.addEventListener('click', (e)=>{
+    e.preventDefault();
+    moveNoAway(e.clientX || window.innerWidth/2, e.clientY || window.innerHeight/2);
+  });
+
+  window.addEventListener('resize', placeNoInitial);
+  window.addEventListener('load', placeNoInitial);
+  placeNoInitial();
+
+  // ---------- YES celebration ----------
+  const celebration = document.getElementById('celebration');
+  const graffitiWords = ['💖 FOREVER 💖','YOU & ME','MY LOVE','ALWAYS','💕','SOULMATES','✨ US ✨','MINE'];
+  const graffitiColors = ['#ffd166','#ff5d8f','#7c3aed','#4cc9f0','#f72585'];
+
+  function spawnGraffiti(){
+    for(let i=0;i<14;i++){
+      const g = document.createElement('div');
+      g.className = 'graffiti';
+      g.textContent = graffitiWords[Math.floor(Math.random()*graffitiWords.length)];
+      g.style.left = Math.random()*80 + '%';
+      g.style.top = Math.random()*90 + '%';
+      g.style.fontSize = (14 + Math.random()*22) + 'px';
+      g.style.color = graffitiColors[Math.floor(Math.random()*graffitiColors.length)];
+      g.style.transform = 'rotate(' + (Math.random()*40 - 20) + 'deg)';
+      celebration.appendChild(g);
+    }
+  }
+
+  function spawnConfetti(){
+    const shapes = ['💖','💕','🎉','✨','💗','🎊'];
+    for(let i=0;i<40;i++){
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.textContent = shapes[Math.floor(Math.random()*shapes.length)];
+      c.style.left = Math.random()*100 + '%';
+      c.style.fontSize = (14 + Math.random()*18) + 'px';
+      const dur = 3 + Math.random()*4;
+      c.style.animationDuration = dur + 's';
+      c.style.animationDelay = (Math.random()*3) + 's';
+      celebration.appendChild(c);
+    }
+  }
+
+  yesBtn.addEventListener('click', ()=>{
+    celebration.classList.add('show');
+    spawnGraffiti();
+    spawnConfetti();
+  });
+</script>
+
+</body>
+</html>
